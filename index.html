@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitin Singh — AI evaluation engineer and technical project lead</title>
+<meta name="description" content="Nitin Singh designs benchmark tasks, hidden tests and verifiers for frontier AI labs, and ships production web apps. Open to remote evaluation and AI data lead roles.">
+<meta property="og:title" content="Nitin Singh — I build the tests frontier AI has to pass">
+<meta property="og:description" content="Nitin Singh designs benchmark tasks, hidden tests and verifiers for frontier AI labs, and ships production web apps. Open to remote evaluation and AI data lead roles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nitinsingh.si/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' fill='white' stroke='%230A0A0A' stroke-width='3'/%3E%3Crect x='17' y='17' width='9' height='9' fill='%230A0A0A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff}
+a{color:#0A0A0A;text-decoration:none}a:hover{color:#52525B}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ln{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}
+@keyframes marq{to{transform:translateX(-50%)}}
+@keyframes cell{0%,100%{opacity:.18}50%{opacity:1}}
+@keyframes travel{0%,12%{left:0}88%,100%{left:calc(100% - 18px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes grow{to{transform:scaleX(1)}}
+.rise{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.ln{animation:ln .35s ease-out both}
+.caret{display:inline-block;width:8px;height:15px;background:#FAFAFA;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+.marq{display:flex;width:max-content;animation:marq 36s linear infinite}.marq:hover{animation-play-state:paused}
+.lift{transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s}.lift:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(10,10,10,.08);border-color:#0A0A0A}
+.lift .fig{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.lift:hover .fig{transform:scale(1.06)}
+.btn{transition:transform .25s,box-shadow .25s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,10,10,.18)}
+.go .ar{display:inline-block;transition:transform .25s}.go:hover .ar{transform:translateX(5px)}
+.row{transition:background .3s,padding .3s}.row:hover{background:#FAFAFA;padding-left:12px!important}
+@supports (animation-timeline: view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 5% cover 28%}.prog{animation:grow linear both;animation-timeline:scroll(root)}}
+@media (max-width:640px){.navlink{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>html{scroll-behavior:smooth}section[id],main[id]{scroll-margin-top:72px}</style>
+</head>
+<body>
+<div style="font-family: Geist, system-ui, sans-serif; color: #0A0A0A; background: #ffffff; min-height: 100vh">
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,0.96); border-bottom: 1px solid #E4E4E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; color: #0A0A0A; font-weight: 500; font-size: 17px; letter-spacing: -0.01em">
+<span aria-hidden="true" style="position: relative; width: 22px; height: 22px; border: 1.5px solid #0A0A0A; box-sizing: border-box; display: block"><span style="position: absolute; right: 2px; bottom: 2px; width: 8px; height: 8px; background: #0A0A0A; display: block"></span></span>
+Nitin Singh</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase">
+<a class="navlink" href="#work" style="color: #52525B">Work</a>
+<a class="navlink" href="#roles" style="color: #52525B">Roles</a>
+<a class="navlink" href="#experience" style="color: #52525B">Experience</a>
+<a class="navlink" href="#faq" style="color: #52525B">FAQ</a>
+<a class="btn" href="mailto:thenitinsingh77@gmail.com?subject=Intro%20call" style="background: #0A0A0A; color: #ffffff; padding: 12px 20px; letter-spacing: 0; text-transform: none; font-size: 15px; font-weight: 500; border-radius: 999px">Book an intro call</a>
+</nav>
+</div>
+<div aria-hidden="true" class="prog" style="position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #0A0A0A; transform-origin: 0 50%; transform: scaleX(0)"></div>
+</header>
+
+<main id="top">
+<section style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<p class="rise" style="animation-delay: 0.05s; margin: 0 0 28px; display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #52525B"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #0A0A0A; display: block"></span>Open to remote lead roles and eval contracts</p>
+<h1 style="margin: 0; font-weight: 500; font-size: clamp(40px, 5.4vw, 68px); line-height: 1.02; letter-spacing: -0.045em"><span class="rise" style="display: inline-block; animation-delay: 0.12s">I</span> <span class="rise" style="display: inline-block; animation-delay: 0.19s">build</span> <span class="rise" style="display: inline-block; animation-delay: 0.26s">the</span> <span class="rise" style="display: inline-block; animation-delay: 0.33s">tests</span> <span style="color: #8A8A93"><span class="rise" style="display: inline-block; animation-delay: 0.45s">frontier</span> <span class="rise" style="display: inline-block; animation-delay: 0.52s">AI</span> <span class="rise" style="display: inline-block; animation-delay: 0.59s">has</span> <span class="rise" style="display: inline-block; animation-delay: 0.66s">to</span> <span class="rise" style="display: inline-block; animation-delay: 0.73s">pass.</span></span></h1>
+<p class="rise" style="animation-delay: 0.85s; margin: 28px 0 0; max-width: 540px; font-size: 19px; line-height: 1.6; color: #52525B">I design benchmark tasks, hidden tests and verifiers for AI labs, and I ship production web apps. Next, I want to lead evaluation and AI data projects, remotely.</p>
+<div class="rise" style="animation-delay: 0.95s; margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a class="btn" href="mailto:thenitinsingh77@gmail.com?subject=Intro%20call" style="background: #0A0A0A; color: #ffffff; padding: 16px 28px; font-size: 16px; font-weight: 500; border-radius: 999px">Book a 30-min intro call</a>
+<a href="#work" style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #0A0A0A; padding: 14px 0">See the work</a>
+</div>
+<p class="rise" style="animation-delay: 1.05s; margin: 18px 0 0; font-size: 14px; color: #71717A">Delhi NCR, India · IST (UTC+5:30) · <a href="/Nitin_Singh_CV.pdf" style="text-decoration: underline; text-underline-offset: 3px">Download CV (PDF)</a></p>
+<div class="rise" style="animation-delay: 1.15s; margin-top: 48px; padding-top: 28px; border-top: 1px solid #E4E4E7; display: flex; flex-wrap: wrap; gap: 0">
+<div style="flex: 1 1 150px; padding: 0 24px 0 0">
+<p style="margin: 0; font-size: 38px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" data-count="30" data-suffix="+">30+</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #52525B">Terminal-Bench tasks accepted</p>
+</div>
+<div style="flex: 1 1 150px; padding: 0 24px; border-left: 1px solid #E4E4E7">
+<p style="margin: 0; font-size: 38px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" data-count="10" data-suffix="/11">10/11</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #52525B">Terac tasks landed in their difficulty band</p>
+</div>
+<div style="flex: 1 1 150px; padding: 0 0 0 24px; border-left: 1px solid #E4E4E7">
+<p style="margin: 0; font-size: 38px; font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums" data-count="10" data-suffix="K+">10K+</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: #52525B">users on Gradientify, #1 on Product Hunt</p>
+</div>
+</div>
+</div>
+
+<div style="flex: 1 1 440px; min-width: 0; position: relative; padding: 0 0 150px">
+<div class="rise" style="animation-delay: 0.35s; background: #0A0A0A; color: #FAFAFA; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; line-height: 1.75; box-shadow: 0 24px 60px rgba(10,10,10,0.18)">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #27272A">
+<span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #3F3F46; display: block"></span>
+<span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #3F3F46; display: block"></span>
+<span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: #3F3F46; display: block"></span>
+<span style="margin-left: 10px; padding: 2px 10px; background: #18181B; color: #A1A1AA">benchmark-task/</span>
+</div>
+<div style="padding: 20px 22px 24px">
+<p class="ln" style="animation-delay: 0.90s; margin: 0; color: #A1A1AA">$ tree benchmark-task</p>
+<p class="ln" style="animation-delay: 1.07s; margin: 0">├── instruction.md</p>
+<p class="ln" style="animation-delay: 1.24s; margin: 0">├── environment/Dockerfile</p>
+<p class="ln" style="animation-delay: 1.41s; margin: 0">├── solution/oracle.sh</p>
+<p class="ln" style="animation-delay: 1.58s; margin: 0">└── tests/ <span style="color: #A1A1AA"># hidden, own container</span></p>
+<p class="ln" style="animation-delay: 1.75s; margin: 14px 0 0; color: #A1A1AA">$ run --oracle --models frontier --agent cheating</p>
+<p class="ln" style="animation-delay: 1.92s; margin: 0">oracle ........ <span style="color: #FAFAFA">pass, every seeded run</span></p>
+<p class="ln" style="animation-delay: 2.09s; margin: 0">wrong fixes ... <span style="color: #FAFAFA">rejected</span></p>
+<p class="ln" style="animation-delay: 2.26s; margin: 0">frontier ...... <span style="color: #FAFAFA">pass@3 ≤ 33%</span></p>
+<p class="ln" style="animation-delay: 2.43s; margin: 0">cheat agent ... <span style="color: #FAFAFA">blocked</span></p>
+<p class="ln" style="animation-delay: 2.65s; margin: 14px 0 0; color: #A1A1AA">$ <span class="caret"></span></p>
+</div>
+</div>
+<div class="rise" style="animation-delay: 1.5s; position: absolute; left: -16px; bottom: 0; width: 290px; z-index: 1">
+<div style="background: #ffffff; border: 1px solid #E4E4E7; box-shadow: 0 16px 40px rgba(10,10,10,0.12); padding: 20px 22px; animation: bob 7s ease-in-out 2.6s infinite">
+<p style="margin: 0 0 12px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Before a task ships</p>
+<p style="margin: 0 0 8px; display: flex; gap: 10px; font-size: 14px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"></path></svg>Instruction is unambiguous</p>
+<p style="margin: 0 0 8px; display: flex; gap: 10px; font-size: 14px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"></path></svg>Shortcuts and leaks fail</p>
+<p style="margin: 0 0 14px; display: flex; gap: 10px; font-size: 14px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#0A0A0A" stroke-width="1.8"><path d="M3 8.5l3 3 7-7"></path></svg>Failures audited as real difficulty</p>
+<p style="margin: 0; padding-top: 12px; border-top: 1px solid #E4E4E7; font-size: 13px; line-height: 1.5; color: #52525B">How I gate every task. The tasks themselves stay under NDA.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="border-top: 1px solid #E4E4E7; border-bottom: 1px solid #E4E4E7; background: #FAFAFA">
+<div style="max-width: 1200px; margin: 0 auto; padding: 30px 24px; display: flex; align-items: center; gap: 32px">
+<p style="margin: 0; flex: 0 0 auto; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Recent work</p>
+<div style="flex: 1 1 auto; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)">
+<div class="marq">
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Snorkel AI<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Terminal-Bench 3.0<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">PaperBench+<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Project Otter<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">AfterQuery<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Project Gold<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Terac<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Woovly · Live2.ai<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Snorkel AI<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Terminal-Bench 3.0<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">PaperBench+<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Project Otter<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">AfterQuery<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Project Gold<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Terac<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+<p style="margin: 0; padding-right: 28px; white-space: nowrap; display: flex; align-items: center; gap: 28px; font-size: 20px; font-weight: 400; letter-spacing: -0.01em; color: #0A0A0A">Woovly · Live2.ai<span aria-hidden="true" style="width: 5px; height: 5px; border-radius: 50%; background: #A1A1AA; display: block"></span></p>
+
+</div>
+</div>
+</div>
+</section>
+
+<section id="roles" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 1 1 460px">
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Three roles I'm built for</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.04em">Lead the work, <span style="color: #8A8A93">or do it.</span></h2>
+</div>
+<p style="margin: 0; flex: 1 1 380px; max-width: 420px; font-size: 18px; line-height: 1.6; color: #52525B">I have written the tasks, rubrics and verifiers that eval teams review. That is the work I want to lead next.</p>
+</div>
+
+<div class="rv" style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 24px">
+<article class="lift" style="flex: 1 1 320px; min-width: 0; border: 1px solid #E4E4E7; display: flex; flex-direction: column">
+<div aria-hidden="true" style="height: 180px; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; width: 160px">
+<span style="height: 22px; background: #0A0A0A; display: block; animation: cell 2.8s ease-in-out 0s infinite"></span><span style="height: 22px; background: #0A0A0A; display: block; animation: cell 2.8s ease-in-out 0.9s infinite"></span><span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span><span style="height: 22px; background: #0A0A0A; display: block; animation: cell 2.8s ease-in-out 1.7s infinite"></span><span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span>
+<span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span><span style="height: 22px; background: #0A0A0A; display: block; animation: cell 2.8s ease-in-out 0.4s infinite"></span><span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span><span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span><span style="height: 22px; background: #0A0A0A; display: block; animation: cell 2.8s ease-in-out 2.2s infinite"></span>
+<span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span><span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span><span style="height: 22px; background: #0A0A0A; display: block; animation: cell 2.8s ease-in-out 1.3s infinite"></span><span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span><span style="height: 22px; border: 1.5px solid #A1A1AA; display: block"></span>
+</div>
+</div>
+<div style="padding: 32px 32px 36px; display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Evaluation &amp; benchmark lead</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em">Tasks that separate strong agents from weak ones</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #52525B">Task design, oracle solutions, hidden tests, rubric verifiers and difficulty calibration, across coding, ML and scientific computing.</p>
+<p style="margin: auto 0 0; padding-top: 16px; border-top: 1px solid #E4E4E7; font-size: 14px; line-height: 1.5; color: #52525B"><strong style="font-weight: 600; color: #0A0A0A">Proof:</strong> Terminal-Bench 3.0, PaperBench+ and Project Otter at Snorkel AI.</p>
+<a class="go" href="mailto:thenitinsingh77@gmail.com?subject=Evaluation%20lead%20role" style="font-size: 15px; font-weight: 500">Talk about this role <span class="ar">→</span></a>
+</div>
+</article>
+
+<article class="lift" style="flex: 1 1 320px; min-width: 0; border: 1px solid #0A0A0A; display: flex; flex-direction: column">
+<div aria-hidden="true" style="height: 180px; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: 200px; height: 24px; display: flex; align-items: center; justify-content: space-between">
+<span style="position: absolute; left: 0; right: 0; top: 11px; height: 1.5px; background: #A1A1AA; display: block"></span>
+<span style="position: relative; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 1.5px solid #A1A1AA; display: block"></span>
+<span style="position: relative; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 1.5px solid #A1A1AA; display: block"></span>
+<span style="position: relative; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 1.5px solid #A1A1AA; display: block"></span>
+<span style="position: relative; width: 20px; height: 20px; border-radius: 50%; background: #ffffff; border: 1.5px solid #A1A1AA; display: block"></span>
+<span style="position: absolute; top: 3px; left: 0; width: 18px; height: 18px; background: #0A0A0A; display: block; animation: travel 3.6s cubic-bezier(.6,0,.4,1) infinite alternate"></span>
+</div>
+</div>
+<div style="padding: 32px 32px 36px; display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #0A0A0A">Technical project lead, AI data</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em">From a lab's goal to data that holds up</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #52525B">Turning model objectives into task specs, quality bars and review loops, then running the pipeline until the output is clean and on time.</p>
+<p style="margin: auto 0 0; padding-top: 16px; border-top: 1px solid #E4E4E7; font-size: 14px; line-height: 1.5; color: #52525B"><strong style="font-weight: 600; color: #0A0A0A">Proof:</strong> six benchmark programs across three vendors in 2026.</p>
+<a class="go" href="mailto:thenitinsingh77@gmail.com?subject=Project%20lead%20role" style="font-size: 15px; font-weight: 500">Talk about this role <span class="ar">→</span></a>
+</div>
+</article>
+
+<article class="lift" style="flex: 1 1 320px; min-width: 0; border: 1px solid #E4E4E7; display: flex; flex-direction: column">
+<div aria-hidden="true" style="height: 180px; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center">
+<div style="width: 180px; border: 1.5px solid #A1A1AA; background: #ffffff">
+<div style="height: 14px; border-bottom: 1.5px solid #A1A1AA; display: flex; align-items: center; gap: 4px; padding: 0 6px"><span style="width: 4px; height: 4px; border-radius: 50%; background: #A1A1AA; display: block"></span><span style="width: 4px; height: 4px; border-radius: 50%; background: #A1A1AA; display: block"></span></div>
+<div style="padding: 12px; display: flex; flex-direction: column; gap: 7px"><span style="height: 7px; width: 70%; background: #D4D4D8; display: block"></span><span style="height: 7px; width: 90%; background: #E4E4E7; display: block"></span><span style="height: 14px; width: 40%; background: #0A0A0A; display: block; margin-top: 4px; transform-origin: left center; animation: pulse 2.4s ease-in-out infinite"></span></div>
+</div>
+</div>
+<div style="padding: 32px 32px 36px; display: flex; flex-direction: column; gap: 14px; flex-grow: 1">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Full-stack engineer</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em">Production apps in Next.js and TypeScript</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #52525B">Dashboards, content platforms and TV apps for brands, plus Python for ML work. I started as a designer, so the UI is part of the job.</p>
+<p style="margin: auto 0 0; padding-top: 16px; border-top: 1px solid #E4E4E7; font-size: 14px; line-height: 1.5; color: #52525B"><strong style="font-weight: 600; color: #0A0A0A">Proof:</strong> Live2.ai at Woovly since 2024; Gradientify.</p>
+<a class="go" href="mailto:thenitinsingh77@gmail.com?subject=Engineering%20role" style="font-size: 15px; font-weight: 500">Talk about this role <span class="ar">→</span></a>
+</div>
+</article>
+</div>
+
+<div class="rv" style="margin-top: 24px; border: 1px solid #E4E4E7; display: flex; flex-wrap: wrap">
+<div style="flex: 1 1 240px; padding: 24px 28px; border-right: 1px solid #E4E4E7"><p style="margin: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #0A0A0A">01</p><p style="margin: 8px 0 0; font-weight: 500">Spec it</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #52525B">Precise inputs, outputs and edge cases, without dictating the design.</p></div>
+<div style="flex: 1 1 240px; padding: 24px 28px; border-right: 1px solid #E4E4E7"><p style="margin: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #0A0A0A">02</p><p style="margin: 8px 0 0; font-weight: 500">Prove it's solvable</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #52525B">A reference solution that passes every run.</p></div>
+<div style="flex: 1 1 240px; padding: 24px 28px; border-right: 1px solid #E4E4E7"><p style="margin: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #0A0A0A">03</p><p style="margin: 8px 0 0; font-weight: 500">Break it on purpose</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #52525B">Wrong solutions and cheating agents, to prove every check fires.</p></div>
+<div style="flex: 1 1 240px; padding: 24px 28px"><p style="margin: 0; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 12px; color: #0A0A0A">04</p><p style="margin: 8px 0 0; font-weight: 500">Calibrate</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #52525B">Run real models, audit the traces, fix anything unfair.</p></div>
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 1 1 460px">
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Why me</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.04em">A lead who has <span style="color: #8A8A93">done the work.</span></h2>
+</div>
+<p style="margin: 0; flex: 1 1 380px; max-width: 420px; font-size: 18px; line-height: 1.6; color: #52525B">Most eval projects slip on vague specs and checks that don't fire. I know where they break because I've been graded on them.</p>
+</div>
+<div class="rv" style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 300px; padding-top: 28px; border-top: 1px solid #E4E4E7">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="M9 11l2 2 4-4"></path><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"></path></svg>
+<h3 style="margin: 18px 0 0; font-weight: 400; font-size: 24px; letter-spacing: -0.01em">I know how agents cheat</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">I've hardened tasks against reward hacking, leaked test sets, constant predictions and metrics that don't match a rescore.</p>
+</div>
+<div style="flex: 1 1 300px; padding-top: 28px; border-top: 1px solid #E4E4E7">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="M8 7l-5 5 5 5"></path><path d="M16 7l5 5-5 5"></path><path d="M14 4l-4 16"></path></svg>
+<h3 style="margin: 18px 0 0; font-weight: 400; font-size: 24px; letter-spacing: -0.01em">Engineer, designer, ML</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">TypeScript, Python, Go, Java and C++; GPU training on real audio and NLP data; and a designer's eye from my illustration years.</p>
+</div>
+<div style="flex: 1 1 300px; padding-top: 28px; border-top: 1px solid #E4E4E7">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.6"><path d="M4 19V9"></path><path d="M10 19V5"></path><path d="M16 19v-7"></path><path d="M22 19H2"></path></svg>
+<h3 style="margin: 18px 0 0; font-weight: 400; font-size: 24px; letter-spacing: -0.01em">Shipped to real users</h3>
+<p style="margin: 12px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">Brand dashboards and a Samsung Tizen TV app for Live2.ai, and a launch that went #1 on Product Hunt.</p>
+</div>
+</div>
+</section>
+
+<section id="work" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 1 1 460px">
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Selected work</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.04em">Benchmarks, products, <span style="color: #8A8A93">launches.</span></h2>
+</div>
+<p style="margin: 0; flex: 1 1 380px; max-width: 420px; font-size: 18px; line-height: 1.6; color: #52525B">Benchmark work is described at the level my contracts allow. Happy to go deeper on a call.</p>
+</div>
+
+<div class="rv" style="margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px">
+
+<article class="lift" style="border: 1px solid #E4E4E7; display: flex; flex-direction: column">
+<div style="height: 190px; overflow: hidden; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<p class="fig" style="margin: 0; padding: 10px 16px; background: #ffffff; border: 1px solid #E4E4E7; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 18px; color: #0A0A0A; text-align: center">pass@3 ≤ 33%</p>
+</div>
+<div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">ML benchmark · Snorkel AI</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em">Project Otter: GPU-bound ML tasks</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #52525B">Agents clean real data, train on one GPU in four hours, and must hold up on a distribution shift they never see. Audio and NLP tasks on permissively licensed data.</p>
+</div>
+</article>
+
+<article class="lift" style="border: 1px solid #E4E4E7; display: flex; flex-direction: column">
+<div style="height: 190px; overflow: hidden; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<p class="fig" style="margin: 0; padding: 10px 16px; background: #ffffff; border: 1px solid #E4E4E7; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 18px; color: #0A0A0A; text-align: center">code · run · results</p>
+</div>
+<div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Research replication · Snorkel AI</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em">PaperBench+: rebuild a paper from scratch</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #52525B">Agents reimplement peer-reviewed ML papers. I reproduced each setup first, then split it into a weighted rubric so a run that only looks replicated still fails.</p>
+</div>
+</article>
+
+<article class="lift" style="border: 1px solid #E4E4E7; display: flex; flex-direction: column">
+<div style="height: 190px; overflow: hidden; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<p class="fig" style="margin: 0; padding: 10px 16px; background: #ffffff; border: 1px solid #E4E4E7; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 18px; color: #0A0A0A; text-align: center">solve rate ≤ 30%</p>
+</div>
+<div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Scientific computing · Snorkel AI</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em">Terminal-Bench 3.0 science tasks</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #52525B">Expert-grade terminal tasks in Docker, with a verifier in its own container that checks the scientific result itself.</p>
+</div>
+</article>
+
+<article class="lift" style="border: 1px solid #E4E4E7; display: flex; flex-direction: column">
+<div style="height: 190px; overflow: hidden; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<p class="fig" style="margin: 0; padding: 10px 16px; background: #ffffff; border: 1px solid #E4E4E7; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 18px; color: #0A0A0A; text-align: center">25 tasks approved</p>
+</div>
+<div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Coding benchmark · AfterQuery</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em">Project Gold: tasks from private codebases</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #52525B">450+ line, multi-file changes specified in under 300 words, with 590+ lines of hidden tests that accept any correct design.</p>
+</div>
+</article>
+
+<article class="lift" style="border: 1px solid #E4E4E7; display: flex; flex-direction: column">
+<div style="height: 190px; overflow: hidden; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<p class="fig" style="margin: 0; padding: 10px 16px; background: #ffffff; border: 1px solid #E4E4E7; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 18px; color: #0A0A0A; text-align: center">Lighthouse 78 → 92</p>
+</div>
+<div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Product · Woovly</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em">Live2.ai content platform</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #52525B">A unified content library with AI search and tagging, AI content fetching from Instagram, TikTok and YouTube, and brand dashboards for Samsung Tizen TV.</p>
+</div>
+</article>
+
+<article class="lift" style="border: 1px solid #E4E4E7; display: flex; flex-direction: column">
+<div style="height: 190px; overflow: hidden; border-bottom: 1px solid #E4E4E7; background-image: radial-gradient(#D4D4D8 1px, transparent 1px); background-size: 14px 14px; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box">
+<p class="fig" style="margin: 0; padding: 10px 16px; background: #ffffff; border: 1px solid #E4E4E7; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 18px; color: #0A0A0A; text-align: center">#1 Product of the Day</p>
+</div>
+<div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Launch · Side project</p>
+<h3 style="margin: 0; font-weight: 400; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em">Gradientify</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #52525B">A gradient editor I built end to end in React, Node and MongoDB. 1K+ users on launch day, 10K+ since.</p>
+</div>
+</article>
+
+</div>
+
+<div class="rv" style="margin-top: 24px; padding: 24px 28px; background: #FAFAFA; display: flex; flex-wrap: wrap; gap: 16px 40px">
+<p style="margin: 0; flex: 1 1 260px; font-size: 15px; line-height: 1.55; color: #52525B"><strong style="font-weight: 600; color: #0A0A0A">ML projects.</strong> Forecast skill vs. baselines on ERA5, churn modelling, customer segmentation.</p>
+<p style="margin: 0; flex: 1 1 260px; font-size: 15px; line-height: 1.55; color: #52525B"><strong style="font-weight: 600; color: #0A0A0A">DesignersLobby.</strong> A searchable library of 1,200+ design tools. <a href="https://designerslobby.netlify.app">Visit →</a></p>
+</div>
+</section>
+
+<section id="experience" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 40px">
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Experience</p>
+<h2 class="rv" style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.04em">Five years shipping software, <span style="color: #8A8A93">this one grading AI.</span></h2>
+<div class="rv" style="margin-top: 48px; border-top: 1px solid #E4E4E7">
+
+<div class="row" style="padding: 22px 0; border-bottom: 1px solid #E4E4E7; display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline">
+<p style="margin: 0; flex: 0 0 200px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #71717A">Oct 2026 – now</p>
+<p style="margin: 0; flex: 1 1 300px; font-size: 18px; font-weight: 500">Terac</p>
+<p style="margin: 0; flex: 2 1 360px; font-size: 16px; line-height: 1.5; color: #52525B">Software Engineer, AI Coding Benchmarks (contract)</p>
+</div>
+
+<div class="row" style="padding: 22px 0; border-bottom: 1px solid #E4E4E7; display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline">
+<p style="margin: 0; flex: 0 0 200px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #71717A">May – Nov 2026</p>
+<p style="margin: 0; flex: 1 1 300px; font-size: 18px; font-weight: 500">Snorkel AI</p>
+<p style="margin: 0; flex: 2 1 360px; font-size: 16px; line-height: 1.5; color: #52525B">Expert contributor: Project Otter, Terminal-Bench 3.0, PaperBench+, Terminus</p>
+</div>
+
+<div class="row" style="padding: 22px 0; border-bottom: 1px solid #E4E4E7; display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline">
+<p style="margin: 0; flex: 0 0 200px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #71717A">Aug – Sep 2026</p>
+<p style="margin: 0; flex: 1 1 300px; font-size: 18px; font-weight: 500">AfterQuery</p>
+<p style="margin: 0; flex: 2 1 360px; font-size: 16px; line-height: 1.5; color: #52525B">AI Coding Task Author, Project Gold (contract)</p>
+</div>
+
+<div class="row" style="padding: 22px 0; border-bottom: 1px solid #E4E4E7; display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline">
+<p style="margin: 0; flex: 0 0 200px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #71717A">Jan 2024 – now</p>
+<p style="margin: 0; flex: 1 1 300px; font-size: 18px; font-weight: 500">Woovly · Live2.ai</p>
+<p style="margin: 0; flex: 2 1 360px; font-size: 16px; line-height: 1.5; color: #52525B">Software Developer (intern, then full-time from Jul 2024)</p>
+</div>
+
+<div class="row" style="padding: 22px 0; border-bottom: 1px solid #E4E4E7; display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline">
+<p style="margin: 0; flex: 0 0 200px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #71717A">Sep 2021 – Dec 2023</p>
+<p style="margin: 0; flex: 1 1 300px; font-size: 18px; font-weight: 500">Independent / Fiverr</p>
+<p style="margin: 0; flex: 2 1 360px; font-size: 16px; line-height: 1.5; color: #52525B">Freelance full-stack developer and UI designer</p>
+</div>
+
+<div class="row" style="padding: 22px 0; border-bottom: 1px solid #E4E4E7; display: flex; flex-wrap: wrap; gap: 6px 32px; align-items: baseline">
+<p style="margin: 0; flex: 0 0 200px; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #71717A">2020 – 2024</p>
+<p style="margin: 0; flex: 1 1 300px; font-size: 18px; font-weight: 500">IIIT Sonepat</p>
+<p style="margin: 0; flex: 2 1 360px; font-size: 16px; line-height: 1.5; color: #52525B">B.Tech, Information Technology · CGPA 8.9</p>
+</div>
+
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 40px">
+<div class="rv" style="display: flex; flex-wrap: wrap; gap: 24px 64px; justify-content: space-between; align-items: flex-end">
+<div style="flex: 1 1 460px">
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">How I'd run your project</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.04em">The bar is written down <span style="color: #8A8A93">before the work starts.</span></h2>
+</div>
+</div>
+<div class="rv" style="margin-top: 56px; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 300px"><p style="margin: 0; width: 40px; height: 40px; border: 1.5px solid #0A0A0A; color: #0A0A0A; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 14px">1</p><h3 style="margin: 20px 0 0; font-weight: 400; font-size: 22px">Agree what "done" means</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">Acceptance criteria, difficulty band and rubric agreed with the client before a single task is written.</p></div>
+<div style="flex: 1 1 300px"><p style="margin: 0; width: 40px; height: 40px; border: 1.5px solid #0A0A0A; color: #0A0A0A; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 14px">2</p><h3 style="margin: 20px 0 0; font-weight: 400; font-size: 22px">Review against that bar</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">Every task checked for ambiguity, shortcuts and leaks, with feedback specific enough to fix.</p></div>
+<div style="flex: 1 1 300px"><p style="margin: 0; width: 40px; height: 40px; border: 1.5px solid #0A0A0A; color: #0A0A0A; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', ui-monospace, monospace; font-size: 14px">3</p><h3 style="margin: 20px 0 0; font-weight: 400; font-size: 22px">Report with evidence</h3><p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">Model runs and trace audits behind every call, so the client sees why a task passed or failed.</p></div>
+</div>
+</section>
+
+<section id="faq" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div class="rv" style="flex: 1 1 320px">
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">FAQ</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(34px, 4vw, 52px); line-height: 1.06; letter-spacing: -0.04em">Quick answers.</h2>
+<p style="margin: 20px 0 0; font-size: 16px; line-height: 1.6; color: #52525B">Anything else: <a href="mailto:thenitinsingh77@gmail.com" style="text-decoration: underline; text-underline-offset: 3px">thenitinsingh77@gmail.com</a></p>
+</div>
+<div style="flex: 2 1 520px; border-top: 1px solid #E4E4E7">
+
+<div style="padding: 24px 0; border-bottom: 1px solid #E4E4E7">
+<h3 style="margin: 0; font-weight: 500; font-size: 18px">What roles are you looking for?</h3>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">Remote roles leading evaluation or AI data projects, or senior individual roles in evals and full-stack engineering. Full-time or contract.</p>
+</div>
+
+<div style="padding: 24px 0; border-bottom: 1px solid #E4E4E7">
+<h3 style="margin: 0; font-weight: 500; font-size: 18px">Can I see the benchmark tasks you built?</h3>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">Most are under NDA with the labs and vendors. On a call I can walk through how I design, test and calibrate them, and show my public projects.</p>
+</div>
+
+<div style="padding: 24px 0; border-bottom: 1px solid #E4E4E7">
+<h3 style="margin: 0; font-weight: 500; font-size: 18px">Do you still write code?</h3>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">Every week. Next.js and TypeScript for product work, Python for ML tasks, and Go, Java or C++ when a benchmark needs it.</p>
+</div>
+
+<div style="padding: 24px 0; border-bottom: 1px solid #E4E4E7">
+<h3 style="margin: 0; font-weight: 500; font-size: 18px">Where are you based?</h3>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.65; color: #52525B">Delhi NCR, India (IST, UTC+5:30). I have worked remotely with teams and clients since 2021.</p>
+</div>
+
+</div>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 112px 24px 112px">
+<div class="rv" style="background: #0A0A0A; color: #FAFAFA; padding: clamp(40px, 6vw, 80px); display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 460px">
+<p style="margin: 0 0 20px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A1A1AA">Next step</p>
+<h2 style="margin: 0; font-weight: 500; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -0.04em">Hiring for evals or AI data? <span style="color: #8A8A93">Let's talk.</span></h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.6; color: #A1A1AA">A 30-minute call: your project, my experience, and whether we fit.</p>
+</div>
+<div style="flex: 0 1 auto; display: flex; flex-wrap: wrap; gap: 14px">
+<a class="btn" href="mailto:thenitinsingh77@gmail.com?subject=Intro%20call" style="background: #FAFAFA; color: #0A0A0A; padding: 16px 26px; font-weight: 500; font-size: 16px; border-radius: 999px">Email me</a>
+<a href="https://www.linkedin.com/in/singhnitin16/" style="border: 1px solid #3F3F46; color: #FAFAFA; padding: 15px 24px; font-size: 16px; border-radius: 999px">LinkedIn</a>
+<a href="/Nitin_Singh_CV.pdf" style="border: 1px solid #3F3F46; color: #FAFAFA; padding: 15px 24px; font-size: 16px; border-radius: 999px">CV (PDF)</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="border-top: 1px solid #E4E4E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px 40px; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 2 1 320px">
+<p style="margin: 0; display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 17px"><span aria-hidden="true" style="position: relative; width: 22px; height: 22px; border: 1.5px solid #0A0A0A; box-sizing: border-box; display: block"><span style="position: absolute; right: 2px; bottom: 2px; width: 8px; height: 8px; background: #0A0A0A; display: block"></span></span>Nitin Singh</p>
+<p style="margin: 16px 0 0; max-width: 380px; font-size: 15px; line-height: 1.6; color: #52525B">AI evaluation engineer and full-stack developer. B.Tech IT, IIIT Sonepat. Based in Delhi NCR, working remotely.</p>
+</div>
+<div style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Profiles</p>
+<a href="https://www.linkedin.com/in/singhnitin16/">LinkedIn</a>
+<a href="https://github.com/singhnitin77">GitHub</a>
+<a href="https://www.producthunt.com/@nitinsingh">Product Hunt</a>
+</div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+<p style="margin: 0 0 4px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #71717A">Contact</p>
+<a href="mailto:thenitinsingh77@gmail.com">thenitinsingh77@gmail.com</a>
+<a href="tel:+919654066611">+91 96540 66611</a>
+<a href="/Nitin_Singh_CV.pdf">CV (PDF)</a>
+</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px 32px; border-top: 1px solid #E4E4E7; font-size: 13px; color: #71717A">© 2026 Nitin Singh</div>
+</footer>
+</div>
+<script>
+(function(){
+  var els = document.querySelectorAll('[data-count]');
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  els.forEach(function(el){ el.textContent = '0' + el.dataset.suffix; });
+  setTimeout(function(){
+    var start = performance.now();
+    function tick(now){
+      var p = Math.min(1, (now - start) / 1600), e = 1 - Math.pow(1 - p, 3);
+      els.forEach(function(el){ el.textContent = Math.round(+el.dataset.count * e) + el.dataset.suffix; });
+      if (p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }, 1100);
+})();
+</script>
+</body>
+</html>
